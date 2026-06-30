@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ferrari Blog</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#f6f6f6;
+color:#222;
+transition:.4s;
+}
+
+body.dark{
+background:#121212;
+color:white;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:white;
+position:sticky;
+top:0;
+z-index:100;
+box-shadow:0 2px 8px rgba(0,0,0,.08);
+transition:.4s;
+}
+
+body.dark header{
+background:#1a1a1a;
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+color:#d40000;
+letter-spacing:1px;
+}
+
+nav a{
+text-decoration:none;
+margin-left:25px;
+color:inherit;
+font-weight:500;
+transition:.3s;
+}
+
+nav a:hover{
+color:#d40000;
+}
+
+.toggle{
+padding:10px 18px;
+background:#d40000;
+color:white;
+border:none;
+border-radius:30px;
+cursor:pointer;
+}
+
+.hero{
+height:90vh;
+background:url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1500&q=80") center/cover;
+display:flex;
+align-items:center;
+padding:0 10%;
+position:relative;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.45);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+max-width:600px;
+color:white;
+}
+
+.hero h1{
+font-size:58px;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:18px;
+line-height:1.8;
+margin-bottom:30px;
+}
+
+.btn{
+display:inline-block;
+padding:14px 32px;
+background:#d40000;
+color:white;
+text-decoration:none;
+border-radius:40px;
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-3px);
+}
+
+section{
+padding:80px 8%;
+}
+
+.section-title{
+font-size:34px;
+margin-bottom:50px;
+text-align:center;
+}
+
+.blog-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+}
+
+.card{
+background:white;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+transition:.35s;
+cursor:pointer;
+}
+
+body.dark .card{
+background:#1f1f1f;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+transition:.4s;
+}
+
+.card:hover img{
+transform:scale(1.05);
+}
+
+.card-content{
+padding:25px;
+}
+
+.card h3{
+margin-bottom:15px;
+}
+
+.card p{
+line-height:1.7;
+margin-bottom:20px;
+}
+
+.read-btn{
+padding:10px 22px;
+background:#d40000;
+border:none;
+color:white;
+border-radius:30px;
+cursor:pointer;
+}
+
+footer{
+padding:40px;
+text-align:center;
+background:#111;
+color:white;
+}
+
+.modal{
+position:fixed;
+left:0;
+top:0;
+width:100%;
+height:100%;
+display:none;
+justify-content:center;
+align-items:center;
+background:rgba(0,0,0,.7);
+padding:20px;
+}
+
+.modal-content{
+background:white;
+padding:40px;
+border-radius:20px;
+max-width:700px;
+animation:fade .4s;
+}
+
+body.dark .modal-content{
+background:#1d1d1d;
+color:white;
+}
+
+.close{
+float:right;
+font-size:28px;
+cursor:pointer;
+}
+
+@keyframes fade{
+from{
+transform:translateY(-20px);
+opacity:0;
+}
+to{
+transform:translateY(0);
+opacity:1;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">FERRARI</div>
+
+<nav>
+<a href="#">Home</a>
+<a href="#blogs">Blogs</a>
+<a href="#">Gallery</a>
+<button class="toggle">Dark Mode</button>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>Ferrari Stories</h1>
+
+<p>
+Explore the passion, innovation, speed, and timeless design behind
+the world's most iconic supercars.
+</p>
+
+<a href="#blogs" class="btn">Explore Blogs</a>
+
+</div>
+
+</section>
+
+<section id="blogs">
+
+<h2 class="section-title">Featured Articles</h2>
+
+<div class="blog-grid">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=900&q=80">
+
+<div class="card-content">
+
+<h3>The Legacy of Ferrari</h3>
+
+<p>
+Discover how Ferrari became the benchmark for luxury sports cars.
+</p>
+
+<button class="read-btn"
+onclick="openModal('Ferrari has represented excellence in engineering, motorsport heritage, and Italian craftsmanship for decades. Every Ferrari is designed to combine breathtaking performance with timeless beauty.')">
+Read More
+</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80">
+
+<div class="card-content">
+
+<h3>Engineering Excellence</h3>
+
+<p>
+The technology powering Ferrari's latest generation of supercars.
+</p>
+
+<button class="read-btn"
+onclick="openModal('Ferrari continuously pushes engineering boundaries through hybrid technology, lightweight materials, aerodynamic innovations, and powerful V8 and V12 engines.')">
+Read More
+</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=900&q=80">
+
+<div class="card-content">
+
+<h3>Designed to Inspire</h3>
+
+<p>
+Why Ferrari remains one of the world's most beautiful automotive brands.
+</p>
+
+<button class="read-btn"
+onclick="openModal('Ferrari combines sculpted aerodynamics with elegant Italian styling. Every curve serves both aesthetics and performance, making Ferrari instantly recognizable.')">
+Read More
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Ferrari Blog | Minimalist Interactive Design
+
+</footer>
+
+<div class="modal" id="modal">
+
+<div class="modal-content">
+
+<span class="close">&times;</span>
+
+<h2 style="margin-bottom:20px;">Article</h2>
+
+<p id="modalText"></p>
+
+</div>
+
+</div>
+
+<script>
+
+const toggle=document.querySelector(".toggle");
+
+toggle.onclick=()=>{
+document.body.classList.toggle("dark");
+
+toggle.innerHTML=document.body.classList.contains("dark")
+?"Light Mode":"Dark Mode";
+}
+
+const modal=document.getElementById("modal");
+
+const modalText=document.getElementById("modalText");
+
+function openModal(text){
+
+modal.style.display="flex";
+
+modalText.innerHTML=text;
+
+}
+
+document.querySelector(".close").onclick=()=>{
+modal.style.display="none";
+}
+
+window.onclick=(e)=>{
+if(e.target==modal){
+modal.style.display="none";
+}
+}
+
+</script>
+
+</body>
+</html>
