@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CORSARO — The Art of Velocity</title>
+<meta name="description" content="CORSARO. An original luxury performance vehicle experience. Precision engineering, uncompromising craft, the art of velocity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CORSARO — Design Tokens
+   ============================================================ */
+:root{
+  --black: #070707;
+  --graphite: #121214;
+  --gunmetal: #1c1d20;
+  --gunmetal-light: #2a2b2f;
+  --crimson: #b3122a;
+  --crimson-bright: #d81c3a;
+  --silver: #b8bcc2;
+  --silver-bright: #e4e6e9;
+  --white: #f6f5f3;
+  --soft-gray: #8c8e93;
+  --hairline: rgba(255,255,255,0.09);
+
+  --display: "Fraunces", Georgia, serif;
+  --mono: "Bebas Neue", "Inter", sans-serif;
+  --body: "Inter", -apple-system, sans-serif;
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+  --space-6: 96px;
+  --space-7: 160px;
+
+  --ease: cubic-bezier(.16,.84,.32,1);
+  --ease-soft: cubic-bezier(.4,0,.2,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+html,body{background:var(--black);}
+
+body{
+  font-family:var(--body);
+  color:var(--white);
+  background:var(--black);
+  overflow-x:hidden;
+  font-weight:300;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+::selection{background:var(--crimson); color:var(--white);}
+
+a{color:inherit; text-decoration:none;}
+img{max-width:100%; display:block;}
+button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit;}
+
+.eyebrow{
+  font-family:var(--mono);
+  letter-spacing:0.28em;
+  text-transform:uppercase;
+  font-size:12px;
+  color:var(--crimson-bright);
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.eyebrow::before{
+  content:"";
+  width:28px; height:1px;
+  background:var(--crimson-bright);
+  display:inline-block;
+}
+
+h1,h2,h3,h4{
+  font-family:var(--display);
+  font-weight:400;
+  letter-spacing:-0.01em;
+  line-height:1.04;
+}
+
+.container{
+  max-width:1400px;
+  margin:0 auto;
+  padding:0 var(--space-5);
+}
+@media(max-width:900px){ .container{padding:0 var(--space-3);} }
+
+/* grain / atmosphere overlay, used across dark sections */
+.grain{
+  position:fixed; inset:0; pointer-events:none; z-index:9999;
+  opacity:0.035; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+.reveal{
+  opacity:0; transform:translateY(36px);
+  transition:opacity 1.1s var(--ease), transform 1.1s var(--ease);
+  will-change:opacity, transform;
+}
+.reveal.in{ opacity:1; transform:translateY(0); }
+.reveal-delay-1{transition-delay:.12s;}
+.reveal-delay-2{transition-delay:.24s;}
+.reveal-delay-3{transition-delay:.36s;}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  padding:30px var(--space-5);
+  display:flex; align-items:center; justify-content:space-between;
+  transition:padding .5s var(--ease-soft), background .5s var(--ease-soft), border-color .5s var(--ease-soft), backdrop-filter .5s var(--ease-soft);
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{
+  padding:16px var(--space-5);
+  background:rgba(7,7,7,0.78);
+  backdrop-filter:blur(16px) saturate(140%);
+  border-bottom:1px solid var(--hairline);
+}
+@media(max-width:900px){ .nav, .nav.scrolled{padding:20px var(--space-3);} }
+
+.logo{
+  font-family:var(--mono);
+  font-size:22px;
+  letter-spacing:0.32em;
+  display:flex; align-items:center; gap:10px;
+}
+.logo .mark{
+  width:9px; height:9px; border-radius:50%;
+  background:var(--crimson-bright);
+  box-shadow:0 0 14px 2px rgba(216,28,58,0.7);
+}
+
+.nav-links{display:flex; gap:var(--space-5); align-items:center;}
+.nav-links a{
+  font-size:13px; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--silver); position:relative; padding-bottom:4px;
+  transition:color .3s var(--ease-soft);
+}
+.nav-links a::after{
+  content:""; position:absolute; left:0; bottom:0; height:1px; width:0;
+  background:var(--crimson-bright); transition:width .35s var(--ease-soft);
+}
+.nav-links a:hover{color:var(--white);}
+.nav-links a:hover::after{width:100%;}
+
+.nav-cta{
+  font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+  padding:11px 24px; border:1px solid var(--silver);
+  border-radius:2px; color:var(--white);
+  transition:all .35s var(--ease-soft);
+}
+.nav-cta:hover{ border-color:var(--crimson-bright); background:var(--crimson-bright); }
+
+.nav-toggle{display:none;}
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .nav-toggle{display:block;}
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative; height:100vh; min-height:680px;
+  display:flex; flex-direction:column; justify-content:flex-end;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse 120% 70% at 50% 0%, rgba(40,8,14,0.45), transparent 60%),
+    linear-gradient(180deg, #0a0a0b 0%, #070707 55%, #050505 100%);
+}
+
+.hero-scene{
+  position:absolute; inset:0; z-index:1;
+  display:flex; align-items:center; justify-content:center;
+}
+.hero-glow{
+  position:absolute; width:900px; height:900px; border-radius:50%;
+  background:radial-gradient(circle, rgba(179,18,42,0.25) 0%, rgba(179,18,42,0.06) 45%, transparent 70%);
+  filter:blur(10px);
+  animation:pulse-glow 8s ease-in-out infinite;
+}
+@keyframes pulse-glow{
+  0%,100%{ transform:scale(1); opacity:.9;}
+  50%{ transform:scale(1.08); opacity:1;}
+}
+
+.car-art{ position:relative; width:min(94vw, 1180px); z-index:2; }
+.car-art svg{ width:100%; height:auto; display:block; }
+.car-floor{
+  position:absolute; left:50%; bottom:-6%; transform:translateX(-50%);
+  width:120%; height:140px;
+  background:radial-gradient(ellipse 50% 100% at 50% 0%, rgba(0,0,0,0.85), transparent 70%);
+  z-index:1;
+}
+
+.hero-content{
+  position:relative; z-index:3;
+  padding:0 var(--space-5) var(--space-6);
+  display:flex; flex-direction:column; gap:var(--space-3);
+}
+@media(max-width:900px){ .hero-content{padding:0 var(--space-3) var(--space-5);} }
+
+.hero-eyebrow{margin-bottom:6px;}
+
+.hero-title{
+  font-size:clamp(48px, 8.6vw, 132px);
+  color:var(--white);
+  max-width:18ch;
+}
+.hero-title em{
+  font-style:italic; color:var(--crimson-bright);
+}
+
+.hero-sub{
+  max-width:480px;
+  color:var(--soft-gray);
+  font-size:17px;
+  font-weight:300;
+  margin-top:var(--space-2);
+}
+
+.hero-actions{
+  display:flex; gap:var(--space-3); align-items:center; flex-wrap:wrap;
+  margin-top:var(--space-4);
+}
+
+.btn{
+  position:relative; overflow:hidden;
+  display:inline-flex; align-items:center; gap:10px;
+  padding:17px 34px;
+  font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+  border-radius:3px;
+  transition:transform .4s var(--ease-soft), box-shadow .4s var(--ease-soft);
+}
+.btn-primary{
+  background:var(--crimson);
+  color:var(--white);
+  box-shadow:0 8px 30px -8px rgba(179,18,42,0.6);
+}
+.btn-primary:hover{ transform:translateY(-2px); box-shadow:0 14px 40px -8px rgba(216,28,58,0.75); background:var(--crimson-bright);}
+.btn-ghost{
+  border:1px solid rgba(255,255,255,0.28);
+  color:var(--white);
+}
+.btn-ghost:hover{ border-color:var(--white); transform:translateY(-2px); }
+.btn-text{
+  color:var(--silver); padding:17px 6px; gap:8px;
+}
+.btn-text .arrow{ transition:transform .35s var(--ease-soft); }
+.btn-text:hover{ color:var(--white); }
+.btn-text:hover .arrow{ transform:translateX(6px); }
+
+.scroll-cue{
+  position:absolute; bottom:var(--space-3); right:var(--space-5);
+  z-index:3; display:flex; flex-direction:column; align-items:center; gap:10px;
+  color:var(--soft-gray); font-family:var(--mono); letter-spacing:0.2em; font-size:11px;
+}
+.scroll-line{
+  width:1px; height:54px; background:linear-gradient(180deg, var(--soft-gray), transparent);
+  position:relative; overflow:hidden;
+}
+.scroll-line::after{
+  content:""; position:absolute; left:0; top:-30%; width:100%; height:30%;
+  background:var(--crimson-bright);
+  animation:scrollDrip 2.2s var(--ease-soft) infinite;
+}
+@keyframes scrollDrip{ 0%{top:-30%;} 100%{top:100%;} }
+@media(max-width:700px){ .scroll-cue{display:none;} }
+
+/* ============================================================
+   SECTION SCAFFOLDING
+   ============================================================ */
+section{ position:relative; }
+.section-pad{ padding:var(--space-7) 0; }
+@media(max-width:900px){ .section-pad{ padding:var(--space-6) 0; } }
+
+.section-head{
+  display:flex; justify-content:space-between; align-items:flex-end;
+  gap:var(--space-4); margin-bottom:var(--space-6);
+}
+@media(max-width:800px){ .section-head{flex-direction:column; align-items:flex-start; gap:var(--space-3); margin-bottom:var(--space-5);} }
+
+.section-title{
+  font-size:clamp(34px, 4.4vw, 60px);
+  color:var(--white); margin-top:var(--space-2); max-width:14ch;
+}
+.section-note{
+  max-width:340px; color:var(--soft-gray); font-size:15px; font-weight:300;
+  padding-bottom:8px;
+}
+
+/* ============================================================
+   FEATURED VEHICLE / SPECS
+   ============================================================ */
+.specs-section{ background:var(--black); }
+
+.spec-hero{
+  position:relative; border-radius:14px; overflow:hidden;
+  background:
+    radial-gradient(ellipse 80% 60% at 30% 20%, rgba(179,18,42,0.18), transparent 60%),
+    linear-gradient(160deg, #16161a 0%, #0c0c0d 100%);
+  border:1px solid var(--hairline);
+  padding:var(--space-6) var(--space-5);
+  margin-bottom:var(--space-5);
+  display:grid; grid-template-columns:1.1fr 0.9fr; gap:var(--space-5); align-items:center;
+}
+@media(max-width:900px){ .spec-hero{grid-template-columns:1fr; padding:var(--space-5) var(--space-3);} }
+
+.spec-hero-copy .eyebrow{margin-bottom:var(--space-2);}
+.spec-hero-copy h3{ font-size:clamp(30px,3.6vw,46px); margin-bottom:var(--space-2); }
+.spec-hero-copy p{ color:var(--soft-gray); font-size:15.5px; max-width:48ch; }
+
+.spec-art{
+  position:relative; aspect-ratio:16/10; border-radius:10px; overflow:hidden;
+}
+.spec-art svg{ width:100%; height:100%; }
+
+.spec-grid{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+  background:var(--hairline);
+  border:1px solid var(--hairline);
+  border-radius:14px; overflow:hidden;
+}
+@media(max-width:800px){ .spec-grid{grid-template-columns:repeat(2,1fr);} }
+
+.spec-card{
+  background:var(--graphite);
+  padding:var(--space-4) var(--space-3);
+  transition:background .4s var(--ease-soft);
+  cursor:default;
+}
+.spec-card:hover{ background:var(--gunmetal); }
+.spec-card .label{
+  font-family:var(--mono); letter-spacing:0.18em; text-transform:uppercase;
+  font-size:11px; color:var(--soft-gray); margin-bottom:14px;
+}
+.spec-card .value{
+  font-family:var(--display); font-size:clamp(28px,3vw,42px); color:var(--white);
+  display:flex; align-items:baseline; gap:6px;
+}
+.spec-card .value .unit{ font-family:var(--body); font-size:14px; color:var(--soft-gray); font-weight:400; }
+.spec-card .bar{
+  margin-top:18px; height:2px; width:100%; background:rgba(255,255,255,0.08); overflow:hidden; border-radius:2px;
+}
+.spec-card .bar span{
+  display:block; height:100%; width:0%; background:var(--crimson-bright);
+  transition:width 1.4s var(--ease);
+}
+.spec-card.in .bar span{ width:var(--fill); }
+
+/* ============================================================
+   EXPERIENCE — editorial split
+   ============================================================ */
+.experience{
+  display:grid; grid-template-columns:1fr 1fr; align-items:stretch;
+}
+@media(max-width:900px){ .experience{grid-template-columns:1fr;} }
+
+.exp-media{
+  position:relative; min-height:560px; overflow:hidden;
+  background:linear-gradient(160deg,#141416,#070707);
+}
+.exp-media svg{ position:absolute; inset:0; width:100%; height:100%; }
+
+.exp-copy{
+  display:flex; flex-direction:column; justify-content:center;
+  padding:var(--space-6) var(--space-5);
+  background:var(--graphite);
+}
+@media(max-width:900px){ .exp-copy{padding:var(--space-5) var(--space-3);} }
+
+.exp-copy h3{ font-size:clamp(30px,3.6vw,50px); margin:var(--space-2) 0 var(--space-3); max-width:11ch; }
+.exp-copy p{ color:var(--soft-gray); font-size:16px; max-width:46ch; margin-bottom:var(--space-2); }
+.exp-list{ margin-top:var(--space-3); display:flex; flex-direction:column; gap:0; }
+.exp-list div{
+  display:flex; justify-content:space-between; padding:18px 0;
+  border-top:1px solid var(--hairline);
+  font-family:var(--mono); letter-spacing:0.06em; font-size:13px; color:var(--silver);
+}
+.exp-list div:last-child{border-bottom:1px solid var(--hairline);}
+.exp-list span:last-child{ color:var(--white); }
+
+/* ============================================================
+   PERFORMANCE — animated stats
+   ============================================================ */
+.performance{
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(179,18,42,0.12), transparent 70%),
+    var(--black);
+}
+.stat-grid{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:var(--space-4);
+}
+@media(max-width:900px){ .stat-grid{grid-template-columns:repeat(2,1fr); gap:var(--space-5) var(--space-3);} }
+
+.stat{
+  text-align:left; padding-top:var(--space-3); border-top:1px solid var(--hairline);
+}
+.stat .dial{ width:100%; max-width:140px; margin-bottom:var(--space-3); }
+.stat .num{
+  font-family:var(--display); font-size:clamp(40px,4.6vw,64px); color:var(--white);
+  display:flex; align-items:baseline; gap:4px;
+}
+.stat .num .suffix{ font-size:22px; color:var(--crimson-bright); font-family:var(--body); }
+.stat .label{ color:var(--soft-gray); font-size:13.5px; margin-top:8px; letter-spacing:0.02em; }
+
+/* ============================================================
+   TECHNOLOGY — glass cards
+   ============================================================ */
+.tech-grid{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-3);
+}
+@media(max-width:900px){ .tech-grid{grid-template-columns:1fr;} }
+
+.tech-card{
+  position:relative; border-radius:14px; padding:var(--space-4);
+  background:linear-gradient(160deg, rgba(255,255,255,0.045), rgba(255,255,255,0.01));
+  border:1px solid var(--hairline);
+  backdrop-filter:blur(6px);
+  overflow:hidden;
+  transition:transform .5s var(--ease-soft), border-color .5s var(--ease-soft), background .5s var(--ease-soft);
+}
+.tech-card::before{
+  content:""; position:absolute; inset:0; border-radius:14px; padding:1px;
+  background:linear-gradient(135deg, rgba(216,28,58,0.5), transparent 40%, rgba(255,255,255,0.12));
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude;
+  opacity:0; transition:opacity .5s var(--ease-soft);
+}
+.tech-card:hover{ transform:translateY(-6px); background:linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.015)); }
+.tech-card:hover::before{ opacity:1; }
+
+.tech-icon{
+  width:46px; height:46px; margin-bottom:var(--space-3);
+  display:flex; align-items:center; justify-content:center;
+  border-radius:50%; border:1px solid var(--hairline);
+  color:var(--crimson-bright);
+}
+.tech-card h4{ font-size:21px; color:var(--white); margin-bottom:10px; font-weight:500; font-family:var(--body);}
+.tech-card p{ color:var(--soft-gray); font-size:14.5px; line-height:1.65; }
+
+/* ============================================================
+   GALLERY — masonry + lightbox
+   ============================================================ */
+.gallery-grid{
+  display:grid; grid-template-columns:repeat(4, 1fr); grid-auto-rows:160px; gap:var(--space-2);
+}
+.gallery-item{
+  position:relative; border-radius:10px; overflow:hidden; cursor:pointer;
+  background:linear-gradient(160deg,#17171a,#0a0a0b);
+}
+.gallery-item:nth-child(1){ grid-column:span 2; grid-row:span 2; }
+.gallery-item:nth-child(2){ grid-column:span 2; grid-row:span 1; }
+.gallery-item:nth-child(3){ grid-column:span 1; grid-row:span 1; }
+.gallery-item:nth-child(4){ grid-column:span 1; grid-row:span 2; }
+.gallery-item:nth-child(5){ grid-column:span 2; grid-row:span 1; }
+.gallery-item:nth-child(6){ grid-column:span 2; grid-row:span 2; }
+@media(max-width:900px){
+  .gallery-grid{ grid-template-columns:repeat(2,1fr); grid-auto-rows:130px; }
+  .gallery-item:nth-child(n){ grid-column:span 1; grid-row:span 1; }
+  .gallery-item:nth-child(1), .gallery-item:nth-child(6){grid-column:span 2; grid-row:span 2;}
+}
+.gallery-item svg{
+  width:100%; height:100%; transition:transform .9s var(--ease-soft);
+}
+.gallery-item:hover svg{ transform:scale(1.08); }
+.gallery-caption{
+  position:absolute; left:0; right:0; bottom:0; padding:var(--space-2);
+  background:linear-gradient(0deg, rgba(0,0,0,0.75), transparent);
+  font-family:var(--mono); letter-spacing:0.12em; font-size:11px; color:var(--white);
+  text-transform:uppercase; opacity:0; transform:translateY(10px);
+  transition:all .4s var(--ease-soft);
+}
+.gallery-item:hover .gallery-caption{ opacity:1; transform:translateY(0); }
+
+.lightbox{
+  position:fixed; inset:0; z-index:2000; background:rgba(5,5,6,0.96);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; pointer-events:none; transition:opacity .4s var(--ease-soft);
+  backdrop-filter:blur(8px);
+}
+.lightbox.open{ opacity:1; pointer-events:all; }
+.lightbox-inner{ width:min(86vw, 980px); }
+.lightbox-inner svg{ width:100%; border-radius:10px; }
+.lightbox-close{
+  position:absolute; top:30px; right:var(--space-5); font-family:var(--mono);
+  letter-spacing:0.2em; font-size:12px; color:var(--silver); display:flex; align-items:center; gap:8px;
+}
+.lightbox-close:hover{ color:var(--white); }
+.lightbox-cap{ margin-top:var(--space-2); color:var(--soft-gray); font-size:13px; letter-spacing:0.05em; text-align:center; }
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+.testimonials{ background:var(--graphite); }
+.testi-grid{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-3);
+}
+@media(max-width:900px){ .testi-grid{grid-template-columns:1fr;} }
+
+.testi-card{
+  background:var(--black); border:1px solid var(--hairline); border-radius:14px;
+  padding:var(--space-4); display:flex; flex-direction:column; gap:var(--space-3);
+}
+.testi-mark{ font-family:var(--display); font-size:64px; color:var(--crimson); line-height:0.4; opacity:0.8;}
+.testi-card p{ color:var(--silver); font-size:16px; font-weight:300; font-style:italic; line-height:1.7; }
+.testi-who{ display:flex; align-items:center; gap:12px; margin-top:auto; padding-top:var(--space-2); border-top:1px solid var(--hairline); }
+.testi-avatar{ width:38px; height:38px; border-radius:50%; background:linear-gradient(140deg,var(--gunmetal-light),var(--gunmetal)); border:1px solid var(--hairline); }
+.testi-name{ font-size:13px; color:var(--white); }
+.testi-role{ font-size:12px; color:var(--soft-gray); }
+
+/* ============================================================
+   CTA
+   ============================================================ */
+.cta-section{
+  position:relative; padding:var(--space-7) 0; text-align:center; overflow:hidden;
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 50%, rgba(179,18,42,0.18), transparent 70%),
+    linear-gradient(180deg, #050505, #0a0a0b);
+}
+.cta-section::before{
+  content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:1px; height:1px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.04),
+    0 0 0 80px rgba(255,255,255,0.015),
+    0 0 0 220px rgba(255,255,255,0.01);
+  border-radius:50%;
+}
+.cta-section .eyebrow{ justify-content:center; }
+.cta-section h2{
+  font-size:clamp(36px, 6vw, 78px); margin:var(--space-3) auto; max-width:16ch;
+}
+.cta-section p{ color:var(--soft-gray); max-width:46ch; margin:0 auto var(--space-4); font-size:16px; }
+.cta-actions{ display:flex; gap:var(--space-3); justify-content:center; flex-wrap:wrap; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{ background:#050505; border-top:1px solid var(--hairline); padding:var(--space-6) 0 var(--space-3); }
+.footer-top{
+  display:grid; grid-template-columns:1.4fr repeat(3, 1fr); gap:var(--space-5);
+  padding-bottom:var(--space-5); border-bottom:1px solid var(--hairline);
+}
+@media(max-width:900px){ .footer-top{grid-template-columns:1fr 1fr; gap:var(--space-4);} }
+
+.footer-brand .logo{ margin-bottom:var(--space-2); }
+.footer-brand p{ color:var(--soft-gray); font-size:14px; max-width:32ch; margin-bottom:var(--space-3); }
+
+.newsletter{ display:flex; border-bottom:1px solid var(--silver); max-width:320px; padding-bottom:10px; }
+.newsletter input{
+  background:none; border:none; color:var(--white); font-size:14px; flex:1; outline:none;
+  font-family:var(--body);
+}
+.newsletter input::placeholder{ color:var(--soft-gray); }
+.newsletter button{ color:var(--crimson-bright); font-size:13px; letter-spacing:0.08em; text-transform:uppercase; }
+
+.footer-col h5{
+  font-family:var(--mono); letter-spacing:0.18em; text-transform:uppercase; font-size:12px;
+  color:var(--soft-gray); margin-bottom:var(--space-2);
+}
+.footer-col a{ display:block; color:var(--silver); font-size:14px; padding:7px 0; transition:color .3s; }
+.footer-col a:hover{ color:var(--white); }
+
+.footer-bottom{
+  display:flex; justify-content:space-between; align-items:center; padding-top:var(--space-3);
+  flex-wrap:wrap; gap:var(--space-2);
+}
+.footer-legal{ display:flex; gap:var(--space-3); color:var(--soft-gray); font-size:12.5px; }
+.footer-social{ display:flex; gap:var(--space-2); }
+.footer-social a{
+  width:34px; height:34px; border-radius:50%; border:1px solid var(--hairline);
+  display:flex; align-items:center; justify-content:center; color:var(--silver);
+  transition:all .3s var(--ease-soft);
+}
+.footer-social a:hover{ border-color:var(--crimson-bright); color:var(--white); transform:translateY(-3px); }
+.footer-copy{ color:var(--soft-gray); font-size:12.5px; }
+
+/* Accessibility: focus states */
+a:focus-visible, button:focus-visible, input:focus-visible{
+  outline:2px solid var(--crimson-bright); outline-offset:3px;
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+}
+
+.skip-link{
+  position:absolute; left:-999px; top:0; background:var(--crimson); color:#fff; padding:12px 18px; z-index:10000;
+}
+.skip-link:focus{ left:16px; top:16px; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ NAVIGATION ============ -->
+<nav class="nav" id="nav">
+  <a href="#main" class="logo" aria-label="CORSARO home"><span class="mark"></span>CORSARO</a>
+  <div class="nav-links">
+    <a href="#vehicle">Vehicle</a>
+    <a href="#experience">Experience</a>
+    <a href="#performance">Performance</a>
+    <a href="#technology">Technology</a>
+    <a href="#gallery">Gallery</a>
+    <a href="blog.html">Journal</a>
+    <a href="#contact" class="nav-cta">Configure</a>
+  </div>
+  <button class="nav-toggle" aria-label="Open menu">
+    <svg width="22" height="14" viewBox="0 0 22 14" fill="none"><path d="M0 1H22M0 7H22M0 13H22" stroke="white" stroke-width="1.4"/></svg>
+  </button>
+</nav>
+
+<main id="main">
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-scene" aria-hidden="true">
+    <div class="hero-glow"></div>
+    <div class="car-art">
+      <svg viewBox="0 0 1200 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract illustration of a low, sculpted performance car silhouette under dramatic lighting">
+        <defs>
+          <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2a2b2f"/>
+            <stop offset="55%" stop-color="#101012"/>
+            <stop offset="100%" stop-color="#050505"/>
+          </linearGradient>
+          <linearGradient id="reflectGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="transparent"/>
+            <stop offset="50%" stop-color="rgba(216,28,58,0.55)"/>
+            <stop offset="100%" stop-color="transparent"/>
+          </linearGradient>
+          <radialGradient id="rimLight" cx="30%" cy="20%" r="70%">
+            <stop offset="0%" stop-color="rgba(255,255,255,0.35)"/>
+            <stop offset="100%" stop-color="transparent"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="600" cy="430" rx="520" ry="22" fill="rgba(0,0,0,0.6)"/>
+        <path d="M70 360 C140 300 230 240 340 220 C420 205 470 160 560 150 C660 138 760 150 840 190 C920 225 1000 250 1080 290 C1110 305 1125 330 1125 350 L1125 370 C1125 385 1112 392 1095 392 L70 392 C55 392 45 380 45 368 C45 365 55 362 70 360 Z" fill="url(#bodyGrad)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <path d="M340 220 C420 150 470 110 560 102 C650 95 740 115 800 165 C760 160 700 158 650 168 C580 182 520 205 460 222 C410 235 370 228 340 220 Z" fill="#0b0b0c" opacity="0.92"/>
+        <path d="M345 218 C420 156 472 118 558 110 C560 130 560 150 562 165 C500 175 440 195 392 216 C372 222 355 222 345 218 Z" fill="url(#rimLight)" opacity="0.5"/>
+        <path d="M120 355 Q500 300 1080 355" stroke="url(#reflectGrad)" stroke-width="2" fill="none" opacity="0.8"/>
+        <circle cx="270" cy="372" r="48" fill="#050505" stroke="#3a3b40" stroke-width="3"/>
+        <circle cx="270" cy="372" r="20" fill="#16171a" stroke="#55565c" stroke-width="2"/>
+        <circle cx="930" cy="372" r="48" fill="#050505" stroke="#3a3b40" stroke-width="3"/>
+        <circle cx="930" cy="372" r="20" fill="#16171a" stroke="#55565c" stroke-width="2"/>
+        <ellipse cx="270" cy="372" rx="48" ry="48" fill="none" stroke="rgba(216,28,58,0.5)" stroke-width="1" opacity="0.6"/>
+        <ellipse cx="930" cy="372" rx="48" ry="48" fill="none" stroke="rgba(216,28,58,0.5)" stroke-width="1" opacity="0.6"/>
+        <path d="M1080 290 C1100 300 1115 318 1118 335" stroke="rgba(216,28,58,0.85)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M120 340 C100 348 85 358 80 366" stroke="rgba(255,255,255,0.25)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="car-floor"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="eyebrow hero-eyebrow reveal in">Introducing — Corsaro Uno</div>
+    <h1 class="hero-title reveal in">Engineered for the <em>Extraordinary</em></h1>
+    <p class="hero-sub reveal in reveal-delay-1">Every line drawn for airflow. Every gram considered. A machine built for the rare few who refuse to drive anything ordinary.</p>
+    <div class="hero-actions reveal in reveal-delay-2">
+      <a href="#vehicle" class="btn btn-primary">Explore Collection</a>
+      <a href="#contact" class="btn btn-ghost">Configure Yours</a>
+      <a href="#experience" class="btn btn-text">Watch Experience <span class="arrow">→</span></a>
+    </div>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true">
+    <span>Scroll</span>
+    <span class="scroll-line"></span>
+  </div>
+</header>
+
+<!-- ============ FEATURED VEHICLE / SPECS ============ -->
+<section class="specs-section section-pad" id="vehicle">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">01 — Featured Vehicle</div>
+        <h2 class="section-title">Corsaro Uno</h2>
+      </div>
+      <p class="section-note">A naturally-aspirated V10 paired with a carbon monocoque chassis. Built in limited numbers, by hand, for those who measure a car by how it makes them feel — not just how fast it goes.</p>
+    </div>
+
+    <div class="spec-hero reveal">
+      <div class="spec-hero-copy">
+        <div class="eyebrow">The Silhouette</div>
+        <h3>A shape carved by wind, not by trend.</h3>
+        <p>Thirty months in the wind tunnel produced a body that generates downforce without a single visible wing. The result is a car that looks just as fast standing still as it does at 300 km/h.</p>
+        <a href="blog.html" class="btn btn-text" style="margin-top:8px;padding-left:0;">Read the full story <span class="arrow">→</span></a>
+      </div>
+      <div class="spec-art" aria-hidden="true">
+        <svg viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1c1d20"/><stop offset="100%" stop-color="#070707"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="380" fill="url(#g1)"/>
+          <path d="M40 280 C150 220 220 180 320 175 C420 170 480 200 540 245" stroke="rgba(216,28,58,0.7)" stroke-width="2" fill="none"/>
+          <path d="M40 300 C160 250 250 215 330 210 C430 205 500 230 560 270" stroke="rgba(255,255,255,0.18)" stroke-width="1.4" fill="none"/>
+          <circle cx="150" cy="320" r="34" fill="none" stroke="#3a3b40" stroke-width="3"/>
+          <circle cx="470" cy="320" r="34" fill="none" stroke="#3a3b40" stroke-width="3"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="spec-grid">
+      <div class="spec-card" data-fill="92">
+        <div class="label">Power Output</div>
+        <div class="value">820<span class="unit">HP</span></div>
+        <div class="bar"><span style="--fill:92%"></span></div>
+      </div>
+      <div class="spec-card" data-fill="86">
+        <div class="label">Peak Torque</div>
+        <div class="value">730<span class="unit">NM</span></div>
+        <div class="bar"><span style="--fill:86%"></span></div>
+      </div>
+      <div class="spec-card" data-fill="97">
+        <div class="label">0–100 km/h</div>
+        <div class="value">2.6<span class="unit">SEC</span></div>
+        <div class="bar"><span style="--fill:97%"></span></div>
+      </div>
+      <div class="spec-card" data-fill="89">
+        <div class="label">Top Speed</div>
+        <div class="value">351<span class="unit">KM/H</span></div>
+        <div class="bar"><span style="--fill:89%"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="experience" id="experience">
+  <div class="exp-media reveal" aria-hidden="true">
+    <svg viewBox="0 0 700 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="cabinGlow" cx="60%" cy="35%" r="60%">
+          <stop offset="0%" stop-color="#26282e"/>
+          <stop offset="100%" stop-color="#070707"/>
+        </radialGradient>
+      </defs>
+      <rect width="700" height="700" fill="url(#cabinGlow)"/>
+      <path d="M80 600 C200 520 320 480 420 470 C520 460 600 480 660 520" stroke="rgba(216,28,58,0.55)" stroke-width="2" fill="none"/>
+      <path d="M120 250 L300 220 L420 270 L260 320 Z" fill="#101012" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+      <circle cx="500" cy="180" r="3" fill="rgba(216,28,58,0.9)"/>
+      <circle cx="540" cy="210" r="2" fill="rgba(255,255,255,0.6)"/>
+      <circle cx="470" cy="230" r="2" fill="rgba(255,255,255,0.4)"/>
+    </svg>
+  </div>
+  <div class="exp-copy reveal">
+    <div class="eyebrow">02 — The Experience</div>
+    <h3>Crafted around the driver, not the spec sheet.</h3>
+    <p>Inside, every surface is finished by hand — saddle leather, brushed titanium, glass switchgear that clicks like a fine watch. The cabin was designed to disappear, leaving only you and the road.</p>
+    <div class="exp-list">
+      <div><span>Cabin Material</span><span>Hand-stitched Leather &amp; Titanium</span></div>
+      <div><span>Seating</span><span>Carbon-shell, 2-seat</span></div>
+      <div><span>Drive Modes</span><span>Strada · Sport · Corsa</span></div>
+      <div><span>Production</span><span>Limited to 150 units / year</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PERFORMANCE — animated stats ============ -->
+<section class="performance section-pad" id="performance">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">03 — Performance</div>
+        <h2 class="section-title">Numbers that don't ask to be believed.</h2>
+      </div>
+      <p class="section-note">Independently verified on track. No simulations, no rounding in our favor — just a car that does exactly what it promises.</p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat reveal">
+        <svg class="dial" viewBox="0 0 140 80" aria-hidden="true">
+          <path d="M10 70 A60 60 0 0 1 130 70" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6" stroke-linecap="round"/>
+          <path class="dial-fill" d="M10 70 A60 60 0 0 1 130 70" fill="none" stroke="#d81c3a" stroke-width="6" stroke-linecap="round" stroke-dasharray="188" stroke-dashoffset="188"/>
+        </svg>
+        <div class="num"><span class="count" data-target="820">0</span><span class="suffix">HP</span></div>
+        <div class="label">Maximum Power</div>
+      </div>
+      <div class="stat reveal reveal-delay-1">
+        <svg class="dial" viewBox="0 0 140 80" aria-hidden="true">
+          <path d="M10 70 A60 60 0 0 1 130 70" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6" stroke-linecap="round"/>
+          <path class="dial-fill" d="M10 70 A60 60 0 0 1 130 70" fill="none" stroke="#d81c3a" stroke-width="6" stroke-linecap="round" stroke-dasharray="188" stroke-dashoffset="188"/>
+        </svg>
+        <div class="num"><span class="count" data-target="351">0</span><span class="suffix">KM/H</span></div>
+        <div class="label">Top Speed</div>
+      </div>
+      <div class="stat reveal reveal-delay-2">
+        <svg class="dial" viewBox="0 0 140 80" aria-hidden="true">
+          <path d="M10 70 A60 60 0 0 1 130 70" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6" stroke-linecap="round"/>
+          <path class="dial-fill" d="M10 70 A60 60 0 0 1 130 70" fill="none" stroke="#d81c3a" stroke-width="6" stroke-linecap="round" stroke-dasharray="188" stroke-dashoffset="188"/>
+        </svg>
+        <div class="num"><span class="count" data-target="1247" data-decimals="0">0</span><span class="suffix">KG</span></div>
+        <div class="label">Dry Weight</div>
+      </div>
+      <div class="stat reveal reveal-delay-3">
+        <svg class="dial" viewBox="0 0 140 80" aria-hidden="true">
+          <path d="M10 70 A60 60 0 0 1 130 70" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6" stroke-linecap="round"/>
+          <path class="dial-fill" d="M10 70 A60 60 0 0 1 130 70" fill="none" stroke="#d81c3a" stroke-width="6" stroke-linecap="round" stroke-dasharray="188" stroke-dashoffset="188"/>
+        </svg>
+        <div class="num"><span class="count" data-target="150">0</span><span class="suffix">/YR</span></div>
+        <div class="label">Units Produced</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TECHNOLOGY ============ -->
+<section class="section-pad" id="technology">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">04 — Technology</div>
+        <h2 class="section-title">Precision, engineered invisibly.</h2>
+      </div>
+      <p class="section-note">The most advanced technology in Corsaro is the kind you never notice — because it's already doing its job before you ask.</p>
+    </div>
+
+    <div class="tech-grid">
+      <div class="tech-card reveal">
+        <div class="tech-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2v6M12 16v6M2 12h6M16 12h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3.4" stroke="currentColor" stroke-width="1.6"/></svg></div>
+        <h4>Adaptive Aero</h4>
+        <p>Active surfaces reshape themselves in real time, balancing drag and downforce within milliseconds of a steering input.</p>
+      </div>
+      <div class="tech-card reveal reveal-delay-1">
+        <div class="tech-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h4>Predictive Chassis</h4>
+        <p>A network of sensors reads the road 60 times per second, adjusting damping before you feel the surface change.</p>
+      </div>
+      <div class="tech-card reveal reveal-delay-2">
+        <div class="tech-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12h4l3 8 4-16 3 8h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h4>Hybrid Powertrain</h4>
+        <p>An electric unit fills every gap in the torque curve, so power delivery feels seamless from idle to redline.</p>
+      </div>
+      <div class="tech-card reveal">
+        <div class="tech-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 9h6v6H9z" stroke="currentColor" stroke-width="1.6"/></svg></div>
+        <h4>Carbon Monocoque</h4>
+        <p>A single carbon-fibre shell replaces hundreds of stamped parts, cutting weight while multiplying torsional stiffness.</p>
+      </div>
+      <div class="tech-card reveal reveal-delay-1">
+        <div class="tech-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+        <h4>Bespoke Atelier</h4>
+        <p>Every Corsaro is configured one-to-one with its owner — stitching, finish, and trim, decided by hand, not by a menu.</p>
+      </div>
+      <div class="tech-card reveal reveal-delay-2">
+        <div class="tech-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h4>Track Telemetry</h4>
+        <p>Onboard analysis breaks down every lap, braking point, and apex — turning a single drive into a study of itself.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section-pad" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">05 — Gallery</div>
+        <h2 class="section-title">A study in light and form.</h2>
+      </div>
+      <p class="section-note">Photographed at dawn and dusk, when the light moves slowest across a body built to move the fastest.</p>
+    </div>
+
+    <div class="gallery-grid reveal">
+      <div class="gallery-item" tabindex="0" data-cap="Front three-quarter, dawn light">
+        <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#26272b"/><stop offset="100%" stop-color="#070707"/></linearGradient></defs><rect width="400" height="400" fill="url(#ga)"/><path d="M30 260 C120 220 200 180 280 175 C330 172 360 200 380 230" stroke="#d81c3a" stroke-width="2" fill="none" opacity="0.7"/></svg>
+        <div class="gallery-caption">Front Three-Quarter</div>
+      </div>
+      <div class="gallery-item" tabindex="0" data-cap="Cabin detail, titanium switchgear">
+        <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><rect width="400" height="200" fill="#101012"/><circle cx="120" cy="100" r="36" fill="none" stroke="#8c8e93" stroke-width="2"/><circle cx="280" cy="100" r="36" fill="none" stroke="#d81c3a" stroke-width="2"/></svg>
+        <div class="gallery-caption">Cabin Detail</div>
+      </div>
+      <div class="gallery-item" tabindex="0" data-cap="Profile silhouette">
+        <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" fill="#0c0c0d"/><circle cx="100" cy="100" r="60" fill="none" stroke="#2a2b2f" stroke-width="40"/></svg>
+        <div class="gallery-caption">Wheel Detail</div>
+      </div>
+      <div class="gallery-item" tabindex="0" data-cap="Rear diffuser, studio">
+        <svg viewBox="0 0 200 400" preserveAspectRatio="xMidYMid slice"><rect width="200" height="400" fill="#0a0a0b"/><path d="M0 300 L200 280" stroke="#d81c3a" stroke-width="2" opacity="0.6"/></svg>
+        <div class="gallery-caption">Rear Diffuser</div>
+      </div>
+      <div class="gallery-item" tabindex="0" data-cap="Engine bay, exposed carbon">
+        <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><rect width="400" height="200" fill="#121214"/><path d="M40 60 L360 60 L340 160 L60 160Z" fill="#070707" stroke="rgba(255,255,255,0.1)"/></svg>
+        <div class="gallery-caption">Engine Bay</div>
+      </div>
+      <div class="gallery-item" tabindex="0" data-cap="Night drive, motion blur">
+        <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><rect width="400" height="400" fill="#050505"/><path d="M0 200 H400" stroke="#d81c3a" stroke-width="1" opacity="0.4"/><path d="M0 230 H400" stroke="#fff" stroke-width="1" opacity="0.15"/></svg>
+        <div class="gallery-caption">Night Drive</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">Close <span aria-hidden="true">✕</span></button>
+  <div class="lightbox-inner">
+    <svg id="lightboxSvg" viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice"><rect width="600" height="380" fill="#0a0a0b"/></svg>
+    <div class="lightbox-cap" id="lightboxCap"></div>
+  </div>
+</div>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials section-pad">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">06 — Owners</div>
+        <h2 class="section-title">Spoken by those who drive it.</h2>
+      </div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-mark">&ldquo;</div>
+        <p>It doesn't feel like I'm driving a machine. It feels like the machine already knows where I want to go.</p>
+        <div class="testi-who"><div class="testi-avatar"></div><div><div class="testi-name">E. Marchetti</div><div class="testi-role">Owner, Corsaro Uno</div></div></div>
+      </div>
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-mark">&ldquo;</div>
+        <p>I've owned six performance cars. None of them made the room go quiet the way this one does.</p>
+        <div class="testi-who"><div class="testi-avatar"></div><div><div class="testi-name">R. Okafor</div><div class="testi-role">Collector</div></div></div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-mark">&ldquo;</div>
+        <p>Every other car I drive now feels like a rough draft. This one feels finished.</p>
+        <div class="testi-who"><div class="testi-avatar"></div><div><div class="testi-name">S. Lindqvist</div><div class="testi-role">Owner, Corsaro Uno</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <div class="eyebrow reveal">07 — Begin</div>
+    <h2 class="reveal reveal-delay-1">Reserve your place in something extraordinary.</h2>
+    <p class="reveal reveal-delay-2">Production is limited and allocations are by invitation. Speak with an advisor to begin your configuration, or reserve your build slot today.</p>
+    <div class="cta-actions reveal reveal-delay-3">
+      <a href="#" class="btn btn-primary">Reserve Your Drive</a>
+      <a href="#" class="btn btn-ghost">Book a Consultation</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo"><span class="mark"></span>CORSARO</div>
+        <p>An independent maker of limited-production performance vehicles. Designed, built, and finished by hand.</p>
+        <form class="newsletter" onsubmit="event.preventDefault()">
+          <input type="email" placeholder="Your email address" aria-label="Email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <a href="#vehicle">Vehicle</a>
+        <a href="#experience">Experience</a>
+        <a href="#performance">Performance</a>
+        <a href="#gallery">Gallery</a>
+        <a href="blog.html">Journal</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#">About</a>
+        <a href="#">Atelier</a>
+        <a href="#">Press</a>
+        <a href="#">Careers</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="#">Find a Showroom</a>
+        <a href="#">Become an Owner</a>
+        <a href="#">Support</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        <span class="footer-copy">© 2026 Corsaro Motors. All rights reserved.</span>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="X"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 3l18 18M21 3L3 21" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="4" stroke="currentColor" stroke-width="1.6"/><path d="M10 9l6 3-6 3z" fill="currentColor"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ---------- Sticky nav ----------
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+}, {passive:true});
+
+// ---------- Scroll reveal ----------
+const revealEls = document.querySelectorAll('.reveal, .spec-card');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, {threshold:0.18});
+revealEls.forEach(el => io.observe(el));
+
+// ---------- Count-up stats ----------
+const counters = document.querySelectorAll('.count');
+const dials = document.querySelectorAll('.dial-fill');
+const statIO = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(!entry.isIntersecting) return;
+    const stat = entry.target;
+    const counter = stat.querySelector('.count');
+    const dial = stat.querySelector('.dial-fill');
+    const target = +counter.dataset.target;
+    const duration = 1600;
+    const start = performance.now();
+    function tick(now){
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      counter.textContent = Math.floor(eased * target).toLocaleString();
+      if(dial) dial.style.strokeDashoffset = (188 - eased * 188).toFixed(1);
+      if(p < 1) requestAnimationFrame(tick);
+      else counter.textContent = target.toLocaleString();
+    }
+    requestAnimationFrame(tick);
+    statIO.unobserve(stat);
+  });
+}, {threshold:0.4});
+document.querySelectorAll('.stat').forEach(s => statIO.observe(s));
+
+// ---------- Lightbox ----------
+const lightbox = document.getElementById('lightbox');
+const lightboxSvg = document.getElementById('lightboxSvg');
+const lightboxCap = document.getElementById('lightboxCap');
+document.querySelectorAll('.gallery-item').forEach(item => {
+  const open = () => {
+    lightboxSvg.innerHTML = item.querySelector('svg').innerHTML;
+    lightboxCap.textContent = item.dataset.cap || '';
+    lightbox.classList.add('open');
+  };
+  item.addEventListener('click', open);
+  item.addEventListener('keypress', (e) => { if(e.key === 'Enter') open(); });
+});
+document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('open'));
+lightbox.addEventListener('click', (e) => { if(e.target === lightbox) lightbox.classList.remove('open'); });
+window.addEventListener('keydown', (e) => { if(e.key === 'Escape') lightbox.classList.remove('open'); });
+</script>
+</body>
+</html>
